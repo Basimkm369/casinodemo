@@ -1,18 +1,18 @@
-// --- Variables ---
-$bg-body: #070914;
-$bg-sidebar: #05070e;
-$bg-card: #141726; // Dark blue/grey for panels
-$bg-input: #0b0e18;
-$primary: #0095ff; // Bright Blue
-$primary-hover: #007acc;
-$text-main: #ffffff;
-$text-muted: #8b93b0;
-$green: #2ecc71;
-$border-color: #1f2336;
+@use "sass:color";
+
+$bg-body: #0b1229;
+$bg-panel: #0f1b3a;
+$bg-sidebar: #09102a;
+$bg-chat: #0c1631;
+$primary: #2db6ff;
+$primary-strong: #1893db;
+$text-main: #e8f0ff;
+$text-muted: #8da1c4;
+$border: #1b2544;
+$shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
 
 $font-main: 'Inter', sans-serif;
 
-// --- Reset & Global ---
 * {
   box-sizing: border-box;
   margin: 0;
@@ -20,342 +20,431 @@ $font-main: 'Inter', sans-serif;
 }
 
 body {
-  background-color: $bg-body;
+  background: radial-gradient(circle at 20% 20%, rgba(51, 97, 255, 0.05), transparent 28%),
+    radial-gradient(circle at 80% 0%, rgba(0, 184, 255, 0.05), transparent 24%),
+    $bg-body;
   color: $text-main;
   font-family: $font-main;
   overflow-x: hidden;
 }
 
-// --- Layout Grid ---
+.app-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  color: $text-muted;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
 .app-container {
   display: flex;
   min-height: 100vh;
-  width: 100%;
-
-  .main-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-    max-width: 100%;
-    
-    // Adjust for sidebars
-    @media (min-width: 1024px) {
-      margin-left: 70px; // Width of left sidebar
-      margin-right: 320px; // Width of chat sidebar
-    }
-  }
 }
 
-// --- Left Sidebar ---
 .sidebar {
-  width: 70px;
-  background-color: $bg-sidebar;
-  border-right: 1px solid $border-color;
-  position: fixed;
-  left: 0;
-  top: 0;
-  bottom: 0;
+  width: 88px;
+  background: $bg-sidebar;
+  border-right: 1px solid $border;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 0;
-  z-index: 100;
+  padding: 28px 0;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
 
-  @media (max-width: 1024px) {
-    display: none; // Hidden on mobile for this demo
+  .sidebar__logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, $primary, #87e6ff);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    color: #05203b;
+    letter-spacing: 1px;
+    margin-bottom: 32px;
+    box-shadow: 0 10px 30px rgba(45, 182, 255, 0.25);
+  }
+
+  .sidebar__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    align-items: center;
   }
 
   .nav-item {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid transparent;
     color: $text-muted;
-    font-size: 1.2rem;
-    margin-bottom: 30px;
+    display: grid;
+    place-items: center;
     cursor: pointer;
-    transition: color 0.2s;
+    transition: 0.2s ease;
 
-    &:hover, &.active {
+    &:hover,
+    &.active {
       color: $text-main;
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
     }
   }
 }
 
-// --- Header ---
+.main-content {
+  flex: 1;
+  margin-left: 88px;
+  margin-right: 360px;
+  padding: 24px 28px 56px;
+  max-width: 100%;
+}
+
+.content-width {
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
 .top-header {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 240px 1fr 340px;
   align-items: center;
-  padding: 20px 40px;
-  background: transparent;
+  background: rgba(15, 27, 58, 0.8);
+  backdrop-filter: blur(6px);
+  border: 1px solid $border;
+  border-radius: 16px;
+  padding: 14px 20px;
+  box-shadow: $shadow;
+  margin-bottom: 22px;
 
   .logo-area {
-    font-weight: 800;
-    font-size: 1.2rem;
-    font-style: italic;
-    span { color: $primary; }
+    font-weight: 900;
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+
+    .logo-primary {
+      color: $text-main;
+    }
+
+    .logo-accent {
+      color: $primary;
+    }
   }
 
   .stats-area {
     display: flex;
-    gap: 20px;
+    gap: 18px;
     align-items: center;
+    justify-content: center;
 
     .stat-item {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       color: $text-muted;
-      font-size: 0.9rem;
-      cursor: pointer;
-      
-      &:hover { color: $text-main; }
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      transition: 0.2s;
+
+      .icon {
+        color: $text-main;
+        opacity: 0.85;
+      }
+
+      &:hover {
+        color: $text-main;
+        border-color: rgba(255, 255, 255, 0.05);
+      }
     }
   }
 
   .auth-area {
     display: flex;
-    gap: 12px;
     align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
 
-    .btn {
-      padding: 10px 24px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
+    .pill {
+      border: 1px solid $border;
+      background: rgba(255, 255, 255, 0.03);
+      color: $text-main;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
       cursor: pointer;
-      border: none;
-      
-      &.btn-login {
-        background: $bg-card;
+      transition: 0.2s;
+
+      &.solid {
+        background: linear-gradient(135deg, $primary, color.scale($primary, $lightness: 12%));
+        color: #041023;
+        border-color: transparent;
+        box-shadow: 0 10px 30px rgba(45, 182, 255, 0.35);
+      }
+
+      &.ghost {
         color: $text-main;
       }
-      
-      &.btn-signup {
-        background: $primary;
-        color: $text-main;
-        &:hover { background: $primary-hover; }
+
+      &.language {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+
+        .flag {
+          font-size: 1.1rem;
+        }
+      }
+
+      &:hover {
+        transform: translateY(-1px);
       }
     }
-    
-    .settings-icon {
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid $border;
+      background: rgba(255, 255, 255, 0.03);
       color: $text-muted;
-      margin-left: 10px;
+      display: grid;
+      place-items: center;
       cursor: pointer;
+
+      &:hover {
+        color: $text-main;
+      }
     }
-  }
-  
-  // Mobile Header tweaks
-  @media (max-width: 768px) {
-    padding: 15px;
-    .stats-area { display: none; }
-    .auth-area .btn-login { display: none; }
   }
 }
 
-// --- Hero Section ---
 .hero-section {
-  padding: 0 40px;
-  margin-bottom: 40px;
+  margin-bottom: 26px;
 
   .hero-card {
-    background: radial-gradient(circle at 70% 50%, #1b3a55 0%, #0d101d 70%);
-    border-radius: 20px;
     position: relative;
+    border-radius: 18px;
     overflow: hidden;
-    min-height: 400px;
-    display: flex;
-    align-items: center;
-    border: 1px solid $border-color;
-
-    .content-side {
-      width: 50%;
-      padding: 60px;
-      z-index: 2;
-
-      h3 {
-        color: $text-muted;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 10px;
-        font-size: 0.9rem;
-        
-        span { color: $primary; }
-      }
-
-      h1 {
-        font-size: 3rem;
-        line-height: 1.1;
-        margin-bottom: 25px;
-        font-weight: 800;
-      }
-
-      .cta-btn {
-        background: $primary;
-        color: white;
-        border: none;
-        padding: 15px 40px;
-        font-size: 1rem;
-        font-weight: 700;
-        border-radius: 8px;
-        cursor: pointer;
-        text-transform: uppercase;
-        
-        &:hover { transform: translateY(-2px); transition: 0.2s; }
-      }
-    }
-
-    .image-side {
-      position: absolute;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      width: 60%;
-      background-image: url('https://images.unsplash.com/photo-1605806616949-1e87b487bc2a?q=80&w=1000&auto=format&fit=crop'); 
-      background-size: cover;
-      background-position: center;
-      mask-image: linear-gradient(to right, transparent, black 40%);
-      -webkit-mask-image: linear-gradient(to right, transparent, black 40%);
-      opacity: 0.8;
-    }
+    min-height: 420px;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid $border;
+    box-shadow: $shadow;
   }
 
-  @media (max-width: 768px) {
-    padding: 0 15px;
-    .hero-card {
-      flex-direction: column;
-      text-align: center;
-      .content-side { width: 100%; padding: 30px; }
-      .image-side { width: 100%; position: relative; height: 200px; mask-image: none; opacity: 0.4; }
+  .hero-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(9, 16, 42, 0.9) 0%, rgba(9, 16, 42, 0.35) 45%, transparent 72%);
+  }
+
+  .hero-card__content {
+    position: relative;
+    z-index: 2;
+    padding: 48px 52px;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .hero-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 800;
+      color: $text-main;
+
+      span {
+        color: $primary;
+      }
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 3vw, 3rem);
+      line-height: 1.1;
+      text-transform: uppercase;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .cta-btn {
+      margin-top: 6px;
+      align-self: flex-start;
+      background: linear-gradient(135deg, $primary, color.scale($primary, $lightness: 12%));
+      color: #041023;
+      border: none;
+      padding: 14px 38px;
+      font-weight: 800;
+      font-size: 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(45, 182, 255, 0.4);
+      transition: 0.2s;
+
+      &:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.03);
+      }
     }
   }
 }
 
-// --- Games Section ---
 .games-section {
-  padding: 0 40px 40px 40px;
+  background: rgba(15, 27, 58, 0.7);
+  border: 1px solid $border;
+  border-radius: 16px;
+  padding: 18px 16px 26px;
+  box-shadow: $shadow;
 
   .section-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    padding: 0 8px 12px;
 
     h2 {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
-      letter-spacing: 1px;
     }
 
     .filter-btn {
-      background: $bg-card;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
       color: $text-main;
-      border: 1px solid $border-color;
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-size: 0.85rem;
+      border: 1px solid $border;
+      padding: 8px 14px;
+      border-radius: 10px;
       cursor: pointer;
     }
   }
 }
 
-// Swiper Custom Styles
-.swiper-slide {
-  height: auto;
+.swiper {
+  padding: 4px 6px 6px;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: $primary;
+  background: rgba(9, 16, 42, 0.7);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid $border;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+
+  &:after {
+    font-size: 0.9rem;
+  }
 }
 
 .game-card {
   position: relative;
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
-  aspect-ratio: 1 / 1;
-  cursor: pointer;
-  group: hover;
+  aspect-ratio: 1.35 / 1;
+  border: 1px solid $border;
+  background: $bg-panel;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.25);
 
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.3s;
+    transition: transform 0.3s ease;
   }
 
-  .overlay {
+  .game-card__overlay {
     position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 15px;
-    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    inset: 0;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    
-    h4 {
-      text-align: center;
-      font-size: 1rem;
-      text-transform: uppercase;
-      font-weight: 800;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
-    }
-    
-    .play-btn {
-      margin-top: 10px;
-      font-size: 0.8rem;
-      padding: 5px 15px;
-      border-radius: 20px;
-      background: rgba(255,255,255,0.1);
-      backdrop-filter: blur(4px);
-      opacity: 0; 
-      transform: translateY(10px);
-      transition: 0.3s;
-    }
+    justify-content: flex-end;
+    padding: 16px;
+    background: linear-gradient(180deg, transparent 25%, rgba(6, 13, 34, 0.92) 100%);
+    gap: 10px;
+  }
+
+  .play-btn {
+    align-self: center;
+    padding: 8px 18px;
+    border-radius: 18px;
+    border: none;
+    color: $text-main;
+    font-weight: 700;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(2px);
+  }
+
+  .game-card__title {
+    text-transform: uppercase;
+    font-weight: 800;
+    text-align: center;
+    text-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
   }
 
   &:hover {
-    img { transform: scale(1.05); }
-    .play-btn { opacity: 1; transform: translateY(0); }
+    img {
+      transform: scale(1.04);
+    }
   }
 }
 
-// --- Chat Sidebar ---
 .chat-sidebar {
-  width: 320px;
-  background-color: $bg-sidebar;
-  border-left: 1px solid $border-color;
+  width: 360px;
+  background: $bg-chat;
+  border-left: 1px solid $border;
   position: fixed;
   right: 0;
   top: 0;
   bottom: 0;
   display: flex;
   flex-direction: column;
-  z-index: 100;
-
-  @media (max-width: 1024px) {
-    display: none; // Hidden on smaller screens
-  }
+  z-index: 40;
 
   .chat-header {
     padding: 20px;
-    border-bottom: 1px solid $border-color;
+    border-bottom: 1px solid $border;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    
-    h3 { font-size: 1rem; text-transform: uppercase; }
-    
+
+    h3 {
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
     .online-count {
-      color: $green;
-      font-size: 0.8rem;
-      display: flex;
+      color: #32d06a;
+      font-weight: 700;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      &::before {
-        content: '';
-        width: 6px;
-        height: 6px;
-        background: $green;
+
+      .dot {
+        width: 8px;
+        height: 8px;
         border-radius: 50%;
+        background: currentColor;
+        display: inline-block;
       }
     }
   }
@@ -363,50 +452,143 @@ body {
   .chat-messages {
     flex: 1;
     overflow-y: auto;
-    padding: 20px;
-    
-    &::-webkit-scrollbar { width: 5px; }
-    &::-webkit-scrollbar-thumb { background: #1f2336; border-radius: 4px; }
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 
-    .message {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 15px;
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
 
-      .avatar {
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        background: #2a2e3f;
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-        
-        img { width: 100%; height: 100%; object-fit: cover; }
-      }
+    &::-webkit-scrollbar-thumb {
+      background: $border;
+      border-radius: 10px;
+    }
+  }
 
-      .msg-content {
-        font-size: 0.85rem;
-        line-height: 1.4;
+  .message {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 12px;
+    align-items: flex-start;
 
-        .username {
-          color: $text-muted;
-          font-weight: 600;
-          margin-bottom: 2px;
-          display: flex;
-          align-items: center;
-          gap: 5px;
-          
-          .rank-badge {
-            font-size: 0.7rem;
-            color: $primary;
-          }
-        }
-
-        .text { color: #d1d5db; }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.05);
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
     }
+
+    .msg-content {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid $border;
+      padding: 10px 12px;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .username {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: $text-main;
+      font-weight: 700;
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+
+      svg {
+        filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+      }
+    }
+
+    .text {
+      color: $text-muted;
+      line-height: 1.4;
+      font-size: 0.92rem;
+    }
+  }
+}
+
+// Responsive tweaks
+@media (max-width: 1280px) {
+  .main-content {
+    margin-right: 0;
+  }
+
+  .chat-sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .top-header {
+    grid-template-columns: 200px 1fr;
+    grid-template-areas:
+      'logo actions'
+      'stats stats';
+    row-gap: 10px;
+
+    .logo-area {
+      grid-area: logo;
+    }
+
+    .stats-area {
+      grid-area: stats;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .auth-area {
+      grid-area: actions;
+      justify-content: flex-end;
+    }
+  }
+}
+
+@media (max-width: 980px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  .top-header {
+    grid-template-columns: 1fr;
+
+    .stats-area {
+      display: none;
+    }
+
+    .auth-area {
+      justify-content: flex-start;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .main-content {
+    padding: 18px 16px 36px;
+  }
+
+  .hero-section .hero-card {
+    min-height: 320px;
+  }
+
+  .hero-section .hero-card__content {
+    padding: 32px 24px;
+  }
+
+  .games-section {
+    padding: 16px 12px 20px;
   }
 }

@@ -1,90 +1,71 @@
-import React from 'react';
+import { FaCalendarAlt, FaChessKnight } from 'react-icons/fa';
+import { Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination } from 'swiper/modules';
-import { FaChessKnight, FaCalendarAlt } from 'react-icons/fa';
 
-// Import Swiper styles
+import celestialImg from '../assets/game-celestial.png';
+import dragonImg from '../assets/game-dragon.png';
+import fairyImg from '../assets/game-fairy.png';
+import mysticImg from '../assets/game-mystic.png';
+import phoenixImg from '../assets/game-phoenix.png';
+import wizardImg from '../assets/game-wizard.png';
+
 import 'swiper/css';
 import 'swiper/css/navigation';
 
 const games = [
-  {
-    id: 1,
-    name: 'Dragon Chest',
-    img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&q=80',
-    color: '#9b59b6',
-  },
-  {
-    id: 2,
-    name: 'Wizard Chest',
-    img: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&q=80',
-    color: '#3498db',
-  },
-  {
-    id: 3,
-    name: 'Fairy Chest',
-    img: 'https://images.unsplash.com/photo-1519074069444-1ba4fff66d16?w=500&q=80',
-    color: '#e74c3c',
-  },
-  {
-    id: 4,
-    name: 'Phoenix Chest',
-    img: 'https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=500&q=80',
-    color: '#f1c40f',
-  },
-  {
-    id: 5,
-    name: 'Mystic Ruin',
-    img: 'https://images.unsplash.com/photo-1605806616949-1e87b487bc2a?w=500&q=80',
-    color: '#e67e22',
-  },
-  {
-    id: 6,
-    name: 'Celestial',
-    img: 'https://images.unsplash.com/photo-1536697246787-1f7ae568d89a?w=500&q=80',
-    color: '#1abc9c',
-  },
+  { id: 1, name: 'Dragon Chest', img: dragonImg, color: '#b436f5' },
+  { id: 2, name: 'Wizard Chest', img: wizardImg, color: '#37c3ff' },
+  { id: 3, name: 'Fairy Chest', img: fairyImg, color: '#ff5b7d' },
+  { id: 4, name: 'Phoenix Chest', img: phoenixImg, color: '#f0781f' },
+  { id: 5, name: 'Mystic Ruin', img: mysticImg, color: '#9b7bff' },
+  { id: 6, name: 'Celestial Chest', img: celestialImg, color: '#55c7ff' },
 ];
 
 const GameSlider = () => {
   return (
-    <div className="games-section">
+    <section className="games-section">
       <div className="section-header">
         <h2>
           <FaChessKnight /> Games
         </h2>
-        <button className="filter-btn">
+        <button className="filter-btn" type="button">
           <FaCalendarAlt /> Daily
         </button>
       </div>
 
       <Swiper
-        modules={[Navigation, Pagination]}
-        spaceBetween={20}
-        slidesPerView={1}
+        modules={[Navigation]}
+        navigation
+        spaceBetween={16}
+        slidesPerView={1.15}
         breakpoints={{
-          640: { slidesPerView: 2 },
-          768: { slidesPerView: 3 },
-          1024: { slidesPerView: 4 },
-          1280: { slidesPerView: 5 },
+          600: { slidesPerView: 2.1 },
+          900: { slidesPerView: 3.1 },
+          1100: { slidesPerView: 4.1 },
+          1400: { slidesPerView: 5.1 },
         }}
       >
         {games.map((game) => (
           <SwiperSlide key={game.id}>
             <div className="game-card">
               <img src={game.img} alt={game.name} />
-              <div
-                className="overlay"
-                style={{ borderBottom: `2px solid ${game.color}` }}
-              >
-                <h4 style={{ color: game.color }}>{game.name}</h4>
-                <div className="play-btn">Play now</div>
+              <div className="game-card__overlay">
+                <button
+                  className="play-btn"
+                  type="button"
+                  style={{ background: `linear-gradient(135deg, ${game.color}, #ffffff33)` }}
+                >
+                  Play now
+                </button>
+                <div className="game-card__title" style={{ color: game.color }}>
+                  {game.name}
+                </div>
               </div>
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
-    </div>
+    </section>
   );
 };
 

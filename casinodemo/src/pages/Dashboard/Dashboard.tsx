@@ -1,20 +1,22 @@
-import Header from '@/components/Header';
-import Sidebar from '@/components/Sidebar';
-import HeroBanner from '@/components/HeroBanner';
-import GamesSection from '@/components/GamesSection';
-import LiveChat from '@/components/LiveChat';
-import '@/styles/main.scss';
+import ChatSidebar from '../../components/ChatSidebar';
+import GameSlider from '../../components/GameSlider';
+import Header from '../../components/Header';
+import Hero from '../../components/Hero';
+import Sidebar from '../../components/Sidebar';
+import '../../styles/main.scss';
 
 const Dashboard = () => {
   return (
-    <div className="casino-layout">
-      <Header />
+    <div className="app-container">
       <Sidebar />
       <main className="main-content">
-        <HeroBanner />
-        <GamesSection />
+        <div className="content-width">
+          <Header />
+          <Hero />
+          <GameSlider />
+        </div>
       </main>
-      <LiveChat />
+      <ChatSidebar />
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import heroImage from '@/assets/hero-treasure.png';
+import heroImage from '../assets/hero-treasure.png';
 
 const HeroBanner = () => {
   return (
